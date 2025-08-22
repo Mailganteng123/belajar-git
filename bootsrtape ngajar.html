@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BrandName — Landing Page Bootstrap 5</title>
+    <meta name="description" content="Landing page elegan berbasis Bootstrap 5: hero cantik, fitur, portofolio, harga, testimoni, FAQ, dan kontak.">
+    <meta property="og:title" content="BrandName — Landing Page Bootstrap 5">
+    <meta property="og:description" content="Landing page elegan berbasis Bootstrap 5.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://picsum.photos/1200/630?random=1">
+    <link rel="icon" href="https://picsum.photos/32" type="image/png">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --brand: #6f77ff;
+        --brand-2: #8a5cff;
+      }
+      html, body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+      .btn-brand { background: var(--brand); border-color: var(--brand); }
+      .btn-brand:hover { background: var(--brand-2); border-color: var(--brand-2); }
+      .text-gradient {
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero {
+        position: relative; overflow: hidden; border-bottom-left-radius: 2rem; border-bottom-right-radius: 2rem;
+        background:
+          radial-gradient(1200px 500px at 10% 10%, rgba(111,119,255,.2), transparent 60%),
+          radial-gradient(1000px 400px at 90% 20%, rgba(138,92,255,.15), transparent 60%),
+          linear-gradient(180deg, rgba(111,119,255,.08), transparent 60%);
+      }
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+      .section { padding-top: 5rem; padding-bottom: 5rem; }
+      .card-soft { border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.07); border-radius: 1.25rem; }
+      .icon-blob {
+        width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px;
+        background: linear-gradient(135deg, rgba(111,119,255,.15), rgba(138,92,255,.15));
+      }
+      .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+      .shadow-soft { box-shadow: 0 1rem 2rem rgba(0,0,0,.08); }
+      .nav-link { font-weight: 600; }
+      .badge-soft { background: rgba(111,119,255,.12); color: #5a5fd1; }
+
+      /* Dark hero overlay for dark mode */
+      [data-bs-theme="dark"] .hero { background:
+        radial-gradient(1200px 500px at 10% 10%, rgba(111,119,255,.25), transparent 60%),
+        radial-gradient(1000px 400px at 90% 20%, rgba(138,92,255,.25), transparent 60%),
+        linear-gradient(180deg, rgba(111,119,255,.12), transparent 60%);
+      }
+
+      /* Back to top */
+      #backToTop { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; display:none; }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+    <!-- Navbar -->
+    <nav id="mainNav" class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#home"><span class="text-gradient">BrandName</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+            <li class="nav-item"><a class="nav-link" href="#portfolio">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Harga</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+          </ul>
+          <div class="d-flex gap-2 ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-secondary"><i class="bi bi-moon-stars"></i><span class="ms-2 d-none d-sm-inline">Tema</span></button>
+            <a href="#contact" class="btn btn-brand text-white">Coba Gratis</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="hero py-5">
+      <div class="container py-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="badge rounded-pill badge-soft mb-3">Baru! Versi 2.0</span>
+            <h1 class="display-5 fw-bold lh-tight mb-3">Buat website <span class="text-gradient">keren & profesional</span> dengan cepat.</h1>
+            <p class="lead mb-4">Template Bootstrap 5 modern, ringan, dan responsif. Cocok untuk landing page bisnis, portofolio, atau startup Anda.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="#features" class="btn btn-brand btn-lg text-white px-4"><i class="bi bi-rocket-takeoff me-2"></i>Mulai</a>
+              <button class="btn btn-outline-secondary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#demoModal"><i class="bi bi-play-circle me-2"></i>Lihat Demo</button>
+            </div>
+            <div class="d-flex align-items-center gap-3 mt-4 text-secondary">
+              <div class="d-flex align-items-center"><i class="bi bi-star-fill me-2"></i><strong>4.9/5</strong> dari 1.200+ pengguna</div>
+              <div class="vr d-none d-md-block"></div>
+              <div class="d-flex align-items-center"><i class="bi bi-shield-check me-2"></i>Tanpa jQuery</div>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img class="img-fluid rounded-4 floating shadow-soft" src="https://picsum.photos/960/600?random=2" alt="Ilustrasi antarmuka website modern">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Semua yang Anda butuhkan</h2>
+          <p class="text-secondary">Komponen siap pakai untuk membangun website lebih cepat.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <div class="icon-blob mb-3"><i class="bi bi-lightning-charge fs-4"></i></div>
+                <h5 class="card-title">Cepat & Responsif</h5>
+                <p class="card-text">Dibangun di atas Bootstrap 5, performa cepat dan tampilan rapi di semua perangkat.</p>
+                <a href="#" class="link-primary text-decoration-none">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <div class="icon-blob mb-3"><i class="bi bi-brush fs-4"></i></div>
+                <h5 class="card-title">Desain Elegan</h5>
+                <p class="card-text">Tipografi bersih, bayangan lembut, dan warna gradien yang enak dilihat.</p>
+                <a href="#" class="link-primary text-decoration-none">Lihat komponen <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <div class="icon-blob mb-3"><i class="bi bi-gear fs-4"></i></div>
+                <h5 class="card-title">Mudah Dikustom</h5>
+                <p class="card-text">Struktur rapi, CSS sederhana, dan contoh yang mudah dimodifikasi.</p>
+                <a href="#" class="link-primary text-decoration-none">Dokumentasi <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Gallery -->
+    <section id="portfolio" class="section bg-body-tertiary">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between mb-4 gap-2">
+          <div>
+            <h2 class="fw-bold mb-1">Portofolio</h2>
+            <p class="text-secondary mb-0">Beberapa tampilan proyek yang bisa Anda tiru.</p>
+          </div>
+          <div>
+            <a href="#" class="btn btn-outline-secondary"><i class="bi bi-cloud-download me-2"></i>Unduh Template</a>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=3" alt="Contoh halaman 1"></div>
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=4" alt="Contoh halaman 2"></div>
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=5" alt="Contoh halaman 3"></div>
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=6" alt="Contoh halaman 4"></div>
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=7" alt="Contoh halaman 5"></div>
+          <div class="col-12 col-md-6 col-lg-4"><img class="img-fluid rounded-4 shadow-soft" src="https://picsum.photos/800/600?random=8" alt="Contoh halaman 6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Harga sederhana</h2>
+          <p class="text-secondary">Pilih paket sesuai kebutuhan. Tanpa biaya tersembunyi.</p>
+        </div>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Pemula</span>
+                <h3 class="fw-bold mb-0">Gratis</h3>
+                <p class="text-secondary">Untuk coba-coba & prototipe.</p>
+                <ul class="list-unstyled small">
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Komponen dasar</li>
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Pembaruan terbatas</li>
+                  <li class="mb-2"><i class="bi bi-dash-circle me-2"></i>Dukungan email</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline-secondary w-100">Mulai</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100 border border-2 border-primary-subtle">
+              <div class="card-body p-4 position-relative">
+                <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill text-bg-primary">Paling Populer</span>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Pro</span>
+                <h3 class="fw-bold mb-0">Rp199k</h3>
+                <p class="text-secondary">Untuk bisnis kecil & freelancer.</p>
+                <ul class="list-unstyled small">
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Semua komponen</li>
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Lisensi komersial</li>
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Dukungan prioritas</li>
+                </ul>
+                <a href="#contact" class="btn btn-brand text-white w-100">Pilih Pro</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Tim</span>
+                <h3 class="fw-bold mb-0">Rp499k</h3>
+                <p class="text-secondary">Untuk agensi & startup.</p>
+                <ul class="list-unstyled small">
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Semua fitur Pro</li>
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Lisensi tim (5 kursi)</li>
+                  <li class="mb-2"><i class="bi bi-check-circle me-2"></i>Sesi onboarding</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline-secondary w-100">Hubungi Kami</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section bg-body-tertiary">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Apa kata mereka</h2>
+          <p class="text-secondary">Testimoni dari pengguna yang puas.</p>
+        </div>
+        <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="card card-soft">
+                    <div class="card-body p-4 p-lg-5">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <img class="avatar" src="https://i.pravatar.cc/96?img=12" alt="Foto pengguna 1">
+                        <div>
+                          <div class="fw-semibold">Sinta Putri</div>
+                          <div class="small text-secondary">Founder, KopiKita</div>
+                        </div>
+                      </div>
+                      <p class="lead mb-0">“Desainnya clean, setting-nya gampang banget. Website kami selesai dalam sehari!”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="card card-soft">
+                    <div class="card-body p-4 p-lg-5">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <img class="avatar" src="https://i.pravatar.cc/96?img=32" alt="Foto pengguna 2">
+                        <div>
+                          <div class="fw-semibold">R. Bagas</div>
+                          <div class="small text-secondary">Freelance Developer</div>
+                        </div>
+                      </div>
+                      <p class="lead mb-0">“Struktur kodenya rapi. Klien saya senang, saya pun hemat waktu.”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-lg-8">
+                  <div class="card card-soft">
+                    <div class="card-body p-4 p-lg-5">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <img class="avatar" src="https://i.pravatar.cc/96?img=5" alt="Foto pengguna 3">
+                        <div>
+                          <div class="fw-semibold">Nur Aulia</div>
+                          <div class="small text-secondary">Owner, Aulia Craft</div>
+                        </div>
+                      </div>
+                      <p class="lead mb-0">“Komponen siap pakai membuat saya fokus pada konten, bukan styling.”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Sebelumnya</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Berikutnya</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Pertanyaan umum</h2>
+          <p class="text-secondary">Jawaban cepat untuk membantu Anda mulai.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="accordion" id="faqLeft">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">Apakah perlu pengetahuan coding?</button></h2>
+                <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faqLeft">
+                  <div class="accordion-body">Tidak selalu. Template ini mudah diubah dari HTML. Untuk kustom lebih lanjut, sedikit CSS sudah cukup.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">Bisa dipakai untuk komersial?</button></h2>
+                <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faqLeft">
+                  <div class="accordion-body">Ya, paket Pro dan Tim dilengkapi lisensi komersial.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">Apakah ada dukungan?</button></h2>
+                <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faqLeft">
+                  <div class="accordion-body">Tersedia dukungan email untuk semua paket. Pro dan Tim mendapat prioritas.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="accordion" id="faqRight">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">Bagaimana cara ganti warna?</button></h2>
+                <div id="a4" class="accordion-collapse collapse" aria-labelledby="q4" data-bs-parent="#faqRight">
+                  <div class="accordion-body">Ubah variabel <code>--brand</code> dan <code>--brand-2</code> di bagian <em>:root</em> pada tag <code>&lt;style&gt;</code>.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5" aria-expanded="false" aria-controls="a5">Ada mode gelap?</button></h2>
+                <div id="a5" class="accordion-collapse collapse" aria-labelledby="q5" data-bs-parent="#faqRight">
+                  <div class="accordion-body">Ya. Gunakan tombol <strong>Tema</strong> di navbar untuk beralih terang/gelap.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="q6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a6" aria-expanded="false" aria-controls="a6">Apakah SEO friendly?</button></h2>
+                <div id="a6" class="accordion-collapse collapse" aria-labelledby="q6" data-bs-parent="#faqRight">
+                  <div class="accordion-body">Sudah termasuk meta tag dasar, struktur heading yang rapi, dan gambar dengan atribut <code>alt</code>.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="fw-bold mb-3">Hubungi kami</h2>
+            <p class="text-secondary mb-4">Punya pertanyaan atau ingin custom khusus? Kirim pesan melalui formulir di samping, kami akan balas secepatnya.</p>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex align-items-center gap-3"><span class="icon-blob"><i class="bi bi-envelope"></i></span><div><div class="fw-semibold">Email</div><a class="text-decoration-none" href="mailto:hallo@brandname.id">hallo@brandname.id</a></div></div>
+              <div class="d-flex align-items-center gap-3"><span class="icon-blob"><i class="bi bi-telephone"></i></span><div><div class="fw-semibold">Telepon</div><a class="text-decoration-none" href="tel:+6281234567890">+62 812-3456-7890</a></div></div>
+              <div class="d-flex align-items-center gap-3"><span class="icon-blob"><i class="bi bi-geo-alt"></i></span><div><div class="fw-semibold">Alamat</div><span>Serang, Banten — Indonesia</span></div></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card card-soft">
+              <div class="card-body p-4">
+                <form class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="name" class="form-label">Nama</label>
+                      <input type="text" class="form-control" id="name" placeholder="Nama lengkap" required>
+                      <div class="invalid-feedback">Nama wajib diisi.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="email" placeholder="nama@email.com" required>
+                      <div class="invalid-feedback">Masukkan email yang valid.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="message" class="form-label">Pesan</label>
+                      <textarea class="form-control" id="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+                      <div class="invalid-feedback">Pesan tidak boleh kosong.</div>
+                    </div>
+                    <div class="col-12 d-grid d-sm-flex gap-2">
+                      <button class="btn btn-brand text-white" type="submit"><i class="bi bi-send me-2"></i>Kirim</button>
+                      <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-top py-4">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
+          <div class="text-secondary">© <span id="year"></span> BrandName. Semua hak cipta.</div>
+          <div class="d-flex gap-3">
+            <a class="text-secondary" href="#"><i class="bi bi-twitter-x"></i><span class="visually-hidden">Twitter</span></a>
+            <a class="text-secondary" href="#"><i class="bi bi-instagram"></i><span class="visually-hidden">Instagram</span></a>
+            <a class="text-secondary" href="#"><i class="bi bi-github"></i><span class="visually-hidden">GitHub</span></a>
+          </div>`
+        </div>
+      </div>
+    </footer>
+
+    <button id="backToTop" class="btn btn-dark rounded-pill shadow"><i class="bi bi-arrow-up"></i></button>
+
+    <!-- Demo Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Cuplikan Demo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+      // Tahun otomatis
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Validasi Bootstrap
+      (() => {
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+          form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+          }, false);
+        });
+      })();
+
+      // Back to Top
+      const backBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        backBtn.style.display = window.scrollY > 600 ? 'inline-flex' : 'none';
+      });
+      backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Theme Toggle (persist)
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) root.setAttribute('data-bs-theme', savedTheme);
+      toggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-bs-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-bs-theme', next);
+        localStorage.setItem('theme', next);
+        toggle.innerHTML = next === 'dark' ? '<i class="bi bi-sun"></i><span class="ms-2 d-none d-sm-inline">Tema</span>' : '<i class="bi bi-moon-stars"></i><span class="ms-2 d-none d-sm-inline">Tema</span>';
+      });
+      // Set ikon awal sesuai tema tersimpan
+      toggle.innerHTML = (root.getAttribute('data-bs-theme') === 'dark')
+        ? '<i class="bi bi-sun"></i><span class="ms-2 d-none d-sm-inline">Tema</span>'
+        : '<i class="bi bi-moon-stars"></i><span class="ms-2 d-none d-sm-inline">Tema</span>';
+    </script>
+  </body>
+</html>
